@@ -70,20 +70,31 @@ ingen simulator eller Xcode/Android Studio nødvendig.
 5. Skift til fanen **Liste** for at se alle butikker som en liste i stedet,
    og bekræft at samme detaljeside åbner derfra
 
+## Skærmbilleder
+
+Testet på en fysisk iPhone via Expo Go:
+
+| Kort | Tryk på pin | Butiksdetaljer | Rutevejledning |
+| --- | --- | --- | --- |
+| ![Kort med pins](docs/screenshots/kort.jpg) | ![Info-boble](docs/screenshots/kort-callout.jpg) | ![Butiksdetaljer](docs/screenshots/butiksdetaljer.jpg) | ![Rutevejledning i Maps](docs/screenshots/rutevejledning.jpg) |
+
 ## Hvad jeg har testet
 
-Udviklingsmaskinen her har ikke en fuld Xcode-installation, så jeg kunne
-ikke selv åbne appen i en iOS-simulator. I stedet har jeg verificeret at:
+Udviklingsmaskinen her har ikke en fuld Xcode-installation, så appen er ikke
+afprøvet i en simulator. I stedet er den verificeret sådan:
 
 - `npx expo install` har valgt SDK 58-kompatible versioner af alle pakker
+- `npx expo-doctor` — 20/20 tjek bestået
 - Metro-bundleren bygger appen uden fejl for **både iOS og Android**
-  (1048 moduler, ingen "Unable to resolve"-fejl eller syntaksfejl)
-
-Den visuelle afprøvning (kort, pins, navigation mellem skærme) bør du selv
-bekræfte på din telefon via Expo Go, som beskrevet ovenfor.
+  (ingen "Unable to resolve"-fejl eller syntaksfejl)
+- **Afprøvet på en fysisk iPhone via Expo Go** (skærmbilleder ovenfor):
+  kortet viser alle 3 pins, info-boblen navigerer til butiksdetaljer,
+  detaljesiden viser korrekt adresse/åbningstider, og "Vis rutevejledning"
+  åbner den rigtige rute i Maps
 
 ## Git-workflow
 
 Bygget i egne feature-branches, merget ind i `main`: `chore/dependencies` →
 `feature/store-data` → `feature/screens` → `feature/navigation` →
-`docs/readme`.
+`docs/readme` → `chore/gitignore-tooling` → `fix/directions-url` →
+`docs/screenshots`.
