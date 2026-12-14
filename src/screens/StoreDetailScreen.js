@@ -8,8 +8,7 @@ export default function StoreDetailScreen({ route }) {
 
   const openDirections = () => {
     const { latitude, longitude } = store.coordinate;
-    const label = encodeURIComponent(store.name);
-    const url = `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}&query_place_id=${label}`;
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`;
     Linking.openURL(url);
   };
 
